@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinalFiks — MiraHz and MiraVolt</title>
+<meta name="description" content="FinalFiks builds MiraHz, an Android refresh-rate app, and MiraVolt, an Android battery companion app.">
+<style>
+:root{--bg:#f4f7ec;--card:#ffffff;--ink:#1c2413;--muted:#5a6650;--accent:#6da544;--accent2:#abff19;--line:#dde6cd}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:24px 18px 56px}
+header{display:flex;align-items:center;gap:14px;padding:18px 0 8px}
+.logo{width:54px;height:54px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;flex:none}
+h1{font-size:34px;margin:0;line-height:1.1}.tag{color:var(--muted);margin:4px 0 0}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px;margin:22px 0;box-shadow:0 10px 30px rgba(90,120,60,.10)}
+.hero p{margin:0 0 12px}.hero p:last-child{margin:0}
+.grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:24px;box-shadow:0 10px 30px rgba(90,120,60,.10)}
+.card h2{margin:0 0 6px;font-size:24px}.card p{color:var(--muted);margin:0 0 14px}
+ul{margin:0;padding-left:20px}li{margin:5px 0}
+.badge{display:inline-block;background:#eef6df;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;margin-bottom:12px}
+a{color:#4c7a2a;font-weight:600}
+footer{color:var(--muted);font-size:14px;margin-top:34px;text-align:center}
+.btn{display:inline-block;min-height:48px;line-height:48px;padding:0 22px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="logo" aria-hidden="true">F</div>
+<div>
+<h1>FinalFiks</h1>
+<p class="tag">Small Android apps, built on a phone, for a phone.</p>
+</div>
+</header>
+
+<section class="hero">
+<p>FinalFiks is an independent Android app maker. Every app here is built, tested and improved on a real phone, with one rule: it must work well on the device in your hand, not just look good on paper.</p>
+<p>Two apps are in active development right now.</p>
+</section>
+
+<div class="grid">
+<section class="card" id="mirahz">
+<span class="badge">Refresh rate</span>
+<h2>MiraHz</h2>
+<p>MiraHz lets you set the screen refresh rate per app on Android, so games can run at 120Hz while everyday apps stay at 60Hz to save battery.</p>
+<ul>
+<li>Per-app and per-category refresh rates: 60, 90 and 120Hz</li>
+<li>Live refresh-rate overlay</li>
+<li>Animation scale control</li>
+<li>Works through Modify system settings, Wireless debugging or Shizuku</li>
+<li>Light, Dark and AMOLED themes with your own accent colour</li>
+</ul>
+</section>
+
+<section class="card" id="miravolt">
+<span class="badge">Battery</span>
+<h2>MiraVolt</h2>
+<p>MiraVolt is a battery companion that shows what your battery is really doing: live current, drain, charging sessions and long-term health.</p>
+<ul>
+<li>Live charging current and power</li>
+<li>Active and idle drain estimates, clearly labelled</li>
+<li>Charge sessions, cycles and health tracking</li>
+<li>Screen-time breakdown per app</li>
+<li>No account, no ads, works fully offline</li>
+</ul>
+</section>
+</div>
+
+<section class="hero" id="about">
+<h2 style="margin-top:0">About</h2>
+<p>FinalFiks started from a simple frustration: good Android features are often locked away or buried in settings. MiraHz and MiraVolt bring those controls back in a clean, fast interface, with honest numbers and no tracking.</p>
+<p>Both apps keep your data on your device. Read the <a href="privacy.html">privacy policy</a> for the details.</p>
+</section>
+
+<footer>
+<p>FinalFiks · MiraHz · MiraVolt</p>
+<p><a href="privacy.html">Privacy policy</a></p>
+</footer>
+</div>
+</body>
+</html>
