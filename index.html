@@ -3,79 +3,123 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FinalFiks — MiraHz and MiraVolt</title>
-<meta name="description" content="FinalFiks builds MiraHz, an Android refresh-rate app, and MiraVolt, an Android battery companion app.">
+<title>FinalFiks — MiraHz, MiraVolt and MiraPantry</title>
+<meta name="description" content="FinalFiks builds MiraHz for Android refresh-rate control, MiraVolt for battery health and drain, and MiraPantry for offline pantry and expiry tracking. No account, no ads, data stays on your phone.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<meta property="og:title" content="FinalFiks">
+<meta property="og:description" content="Small Android apps, built on a phone, for a phone.">
+<meta property="og:image" content="logo.svg">
 <style>
-:root{--bg:#f4f7ec;--card:#ffffff;--ink:#1c2413;--muted:#5a6650;--accent:#6da544;--accent2:#abff19;--line:#dde6cd}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-.wrap{max-width:880px;margin:0 auto;padding:24px 18px 56px}
-header{display:flex;align-items:center;gap:14px;padding:18px 0 8px}
-.logo{width:54px;height:54px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;flex:none}
-h1{font-size:34px;margin:0;line-height:1.1}.tag{color:var(--muted);margin:4px 0 0}
-.hero{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px;margin:22px 0;box-shadow:0 10px 30px rgba(90,120,60,.10)}
-.hero p{margin:0 0 12px}.hero p:last-child{margin:0}
+:root{--bg:#f4f7ec;--card:#fff;--ink:#1c2413;--muted:#55634a;--accent:#5c9420;--accent2:#abff19;--pale:#eef6df;--line:#dde6cd;--violet:#7c5cd6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.wrap{max-width:920px;margin:0 auto;padding:20px 18px 56px}
+nav{display:flex;align-items:center;gap:12px;padding:8px 0 18px}
+nav img{width:48px;height:48px;border-radius:14px}
+nav b{font-size:20px}nav .sp{flex:1}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:12px 10px;min-height:48px;display:inline-flex;align-items:center}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:32px;padding:34px 26px;text-align:center;box-shadow:0 14px 36px rgba(90,120,60,.12)}
+.hero img{width:132px;height:132px;border-radius:34px}
+h1{font-size:44px;margin:14px 0 6px;line-height:1.05;letter-spacing:-.5px}
+.tag{color:var(--muted);font-size:18px;margin:0 auto 18px;max-width:560px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 4px}
+.pill{background:var(--pale);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+h2.sec{font-size:28px;margin:38px 0 14px}
 .grid{display:grid;grid-template-columns:1fr;gap:18px}
-@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:24px;box-shadow:0 10px 30px rgba(90,120,60,.10)}
-.card h2{margin:0 0 6px;font-size:24px}.card p{color:var(--muted);margin:0 0 14px}
-ul{margin:0;padding-left:20px}li{margin:5px 0}
-.badge{display:inline-block;background:#eef6df;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;margin-bottom:12px}
+@media(min-width:680px){.grid{grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:0 10px 30px rgba(90,120,60,.10)}
+.card h3{margin:0 0 6px;font-size:26px}.card p{color:var(--muted);margin:0 0 14px}
+.badge{display:inline-block;background:var(--pale);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;margin-bottom:12px}
+.badge.v{background:#efeafd;border-color:#ddd2f7;color:#4b3494}
+ul{margin:0;padding-left:20px}li{margin:6px 0}
+.feat{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:680px){.feat{grid-template-columns:repeat(3,1fr)}}
+.feat .card{padding:20px}.feat h3{font-size:18px}
 a{color:#4c7a2a;font-weight:600}
-footer{color:var(--muted);font-size:14px;margin-top:34px;text-align:center}
-.btn{display:inline-block;min-height:48px;line-height:48px;padding:0 22px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;margin-top:10px}
+footer{color:var(--muted);font-size:14px;margin-top:40px;text-align:center}
+footer img{width:44px;height:44px;border-radius:12px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-<div class="logo" aria-hidden="true">F</div>
-<div>
-<h1>FinalFiks</h1>
-<p class="tag">Small Android apps, built on a phone, for a phone.</p>
-</div>
-</header>
+<nav>
+<img src="logo.svg" alt="FinalFiks logo"><b>FinalFiks</b><span class="sp"></span>
+<a href="#apps">Apps</a><a href="#privacy">Privacy</a>
+</nav>
 
 <section class="hero">
-<p>FinalFiks is an independent Android app maker. Every app here is built, tested and improved on a real phone, with one rule: it must work well on the device in your hand, not just look good on paper.</p>
-<p>Two apps are in active development right now.</p>
+<img src="logo.svg" alt="FinalFiks logo">
+<h1>FinalFiks</h1>
+<p class="tag">Small Android apps, built on a phone, for a phone. The last fix is never really the last.</p>
+<p>FinalFiks is an independent Android app maker. Every app is built, tested and improved on a real phone, with one rule: it must work well on the device in your hand, not just look good on paper.</p>
+<div class="pills"><span class="pill">No account</span><span class="pill">No ads</span><span class="pill">Data stays on your phone</span><span class="pill">Honest numbers</span></div>
 </section>
 
+<h2 class="sec" id="apps">Apps</h2>
 <div class="grid">
+
 <section class="card" id="mirahz">
-<span class="badge">Refresh rate</span>
-<h2>MiraHz</h2>
-<p>MiraHz lets you set the screen refresh rate per app on Android, so games can run at 120Hz while everyday apps stay at 60Hz to save battery.</p>
+<span class="badge">Refresh rate · 60 / 90 / 120Hz</span>
+<h3>MiraHz</h3>
+<p>Set the screen refresh rate per app on Android, so games run at a smooth 120Hz while everyday apps stay at 60Hz to save battery.</p>
 <ul>
-<li>Per-app and per-category refresh rates: 60, 90 and 120Hz</li>
-<li>Live refresh-rate overlay</li>
-<li>Animation scale control</li>
-<li>Works through Modify system settings, Wireless debugging or Shizuku</li>
+<li>Per-app and per-category rates: 60, 90 and 120Hz, applied instantly</li>
+<li>Two detection engines: Accessibility or Usage Access</li>
+<li>Three writing engines: Modify system settings, Wireless debugging or Shizuku</li>
+<li>Live refresh-rate overlay with panel and estimate modes</li>
+<li>Animation scale control, from fast to off</li>
+<li>Smart session suggestions, schedules and power saver</li>
 <li>Light, Dark and AMOLED themes with your own accent colour</li>
+<li>Backup and restore of every setting</li>
 </ul>
 </section>
 
 <section class="card" id="miravolt">
-<span class="badge">Battery</span>
-<h2>MiraVolt</h2>
-<p>MiraVolt is a battery companion that shows what your battery is really doing: live current, drain, charging sessions and long-term health.</p>
+<span class="badge v">Battery · Health · Drain</span>
+<h3>MiraVolt</h3>
+<p>A battery companion that shows what your battery is really doing: live current, drain, charging sessions and long-term health.</p>
 <ul>
-<li>Live charging current and power</li>
+<li>Live charging current, power and time to full</li>
 <li>Active and idle drain estimates, clearly labelled</li>
-<li>Charge sessions, cycles and health tracking</li>
+<li>Charge sessions, charge cycles and health tracking</li>
 <li>Screen-time breakdown per app</li>
-<li>No account, no ads, works fully offline</li>
+<li>Smart charger checks, overnight prediction and vampire-app hints</li>
+<li>History, morning report and PDF export</li>
+<li>Fully offline, no account, no ads</li>
+</ul>
+</section>
+
+<section class="card wide" id="mirapantry">
+<span class="badge">Pantry · Expiry</span>
+<h3>MiraPantry</h3>
+<p>An offline pantry and expiry tracker. Know what you have, what expires first, and what to buy next, without an account or internet.</p>
+<ul>
+<li>Use-first home list sorted by expiry</li>
+<li>Unlimited items, search, filters and quantity steppers</li>
+<li>Low-stock shopping list with one-tap restock</li>
+<li>Insights, JSON backup and restore, zero permissions</li>
 </ul>
 </section>
 </div>
 
-<section class="hero" id="about">
-<h2 style="margin-top:0">About</h2>
-<p>FinalFiks started from a simple frustration: good Android features are often locked away or buried in settings. MiraHz and MiraVolt bring those controls back in a clean, fast interface, with honest numbers and no tracking.</p>
-<p>Both apps keep your data on your device. Read the <a href="privacy.html">privacy policy</a> for the details.</p>
+<h2 class="sec">Why FinalFiks</h2>
+<div class="feat">
+<section class="card"><h3>Built on a real phone</h3><p>Designed, built and tested on an actual Android phone, so every screen and number is checked where it will be used.</p></section>
+<section class="card"><h3>Private by design</h3><p>No account, no ads, no analytics. Your settings, history and lists stay on your device.</p></section>
+<section class="card"><h3>Honest numbers</h3><p>Estimates are labelled as estimates. If a phone reports odd values, the app says so instead of inventing a clean number.</p></section>
+</div>
+
+<section class="card" id="privacy" style="margin-top:26px">
+<h3>Privacy</h3>
+<p>Both main apps keep your data on your device. MiraVolt works fully offline. MiraHz only uses a local loopback connection for Wireless debugging on your own phone. Read the full policy for the details.</p>
+<a class="btn" href="privacy.html">Read the privacy policy</a>
 </section>
 
 <footer>
-<p>FinalFiks · MiraHz · MiraVolt</p>
+<img src="logo.svg" alt="FinalFiks logo">
+<p>FinalFiks · MiraHz · MiraVolt · MiraPantry</p>
 <p><a href="privacy.html">Privacy policy</a></p>
 </footer>
 </div>
